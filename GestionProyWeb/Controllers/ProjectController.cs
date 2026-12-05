@@ -56,6 +56,8 @@ namespace GestionProyWeb.Controllers
         public async Task<ActionResult> Details(int ID)
         {
             ProjectModel project = new ProjectModel();
+            List<TaskModel> tasks = new List<TaskModel>();
+
             try
             {
                 if (!SessionValid())
@@ -94,9 +96,15 @@ namespace GestionProyWeb.Controllers
                             }
                         }
                     }
-                    else
+
+                    var respTask = await client.GetAsync("http://localhost:56782/api/tasks/pro/" + ID);
+                    var bodyTask = await respTask.Content.ReadAsStringAsync();
+
+
+                    if (respTask.IsSuccessStatusCode)
                     {
-                        ViewBag.Error = "API " + (int)response.StatusCode + ": " + body;
+                        tasks = JsonConvert.DeserializeObject<List<TaskModel>>(bodyTask) ?? tasks;
+                        ViewBag.Tasks = tasks;
                     }
                 }
             }
