@@ -24,6 +24,7 @@ namespace GestionProyWeb.Controllers
                 if (!SessionValid())
                     return RedirectToAction("Login", "auth");
                 
+                //Cargar todos los projectos del usuario
                 using (var client = new HttpClient())
                 {
                     var token = Session["Token"] as string;
@@ -68,6 +69,7 @@ namespace GestionProyWeb.Controllers
                     var token = Session["Token"] as string;
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
+                    // Cargar la info del proyecto.
                     var response = await client.GetAsync("http://localhost:56782/api/projects/" + ID);
                     var body = await response.Content.ReadAsStringAsync();
 
@@ -75,6 +77,7 @@ namespace GestionProyWeb.Controllers
                     {
                         project = JsonConvert.DeserializeObject<ProjectModel>(body) ?? project;
                         
+                        // Para llenar el select de estado.
                         if (project.ID_State.HasValue)
                         {
                             var respState = await client.GetAsync("http://localhost:56782/api/states/" + project.ID_State.Value);
@@ -84,7 +87,8 @@ namespace GestionProyWeb.Controllers
                                 ViewBag.StateName = bodyState.Trim('"');
                             }
                         }
-                        
+
+                        // Para llenar el select de responsable.
                         if (project.ID_Assigned.HasValue)
                         {
                             var respUser = await client.GetAsync("http://localhost:56782/api/users/" + project.ID_Assigned.Value);
@@ -97,9 +101,9 @@ namespace GestionProyWeb.Controllers
                         }
                     }
 
+                    // Para cargar el listado de todas las tareas que está en el proyecto.
                     var respTask = await client.GetAsync("http://localhost:56782/api/tasks/pro/" + ID);
                     var bodyTask = await respTask.Content.ReadAsStringAsync();
-
 
                     if (respTask.IsSuccessStatusCode)
                     {
@@ -131,6 +135,10 @@ namespace GestionProyWeb.Controllers
 
                 using (var client = new HttpClient())
                 {
+                    var token = Session["Token"] as string;
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+                    // Para llenar el select de estado.
                     var response = await client.GetAsync("http://localhost:56782/api/states/project");
                     var body = await response.Content.ReadAsStringAsync();
 
@@ -139,8 +147,7 @@ namespace GestionProyWeb.Controllers
                         states = JsonConvert.DeserializeObject<List<StateModel>>(body) ?? states;
                     }
 
-                    var token = Session["Token"] as string;
-                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    // Para llenar el select de responsable.
                     var respUsers = await client.GetAsync("http://localhost:56782/api/users/all");
                     var bodyUsers = await respUsers.Content.ReadAsStringAsync();
 
@@ -224,6 +231,9 @@ namespace GestionProyWeb.Controllers
                 {
                     var token = Session["Token"] as string;
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+
+                    // Para llenar los campoos del form de edit.
                     var respProject = await client.GetAsync("http://localhost:56782/api/projects/" + id);
                     var bodyProject = await respProject.Content.ReadAsStringAsync();
 
@@ -232,6 +242,7 @@ namespace GestionProyWeb.Controllers
                         project = JsonConvert.DeserializeObject<ProjectModel>(bodyProject) ?? project;
                     }
 
+                    // Para llenar el select de estado.
                     var response = await client.GetAsync("http://localhost:56782/api/states/project");
                     var body = await response.Content.ReadAsStringAsync();
 
@@ -239,7 +250,8 @@ namespace GestionProyWeb.Controllers
                     {
                         states = JsonConvert.DeserializeObject<List<StateModel>>(body) ?? states;
                     }
-                    
+
+                    // Para llenar el select de responsable.
                     var respUsers = await client.GetAsync("http://localhost:56782/api/users/all");
                     var bodyUsers = await respUsers.Content.ReadAsStringAsync();
 
