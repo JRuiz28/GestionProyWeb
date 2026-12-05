@@ -4,7 +4,7 @@
 }
 
 <div>
-    <a href="@Url.Action("AdminIndex", "Tickets")" class="btn btn-primary" title="Regresar">
+    <a href="@Url.Action("Index", "Project")" class="btn btn-primary" title="Regresar">
         Regresar
     </a>
 </div>
@@ -19,57 +19,62 @@
 
 <div class="justify-content-center w-50 mx-auto card shadow-lg border-0 my-5">
     <div class="card-body p-4">
-        <div class="mb-3">
-            <label for="Name" class="form-label">
-                Nombre
-            </label>
-            <input type="text" class="form-control" id="Name">
-        </div>
-        <div class="mb-4">
-            <label for="Description" class="form-label">
-                Descripción
-            </label>
-            <textarea rows="4" class="form-control"></textarea>
-        </div>
-        <div class="mb-4">
-            <label for="DateStart" class="form-label">
-                Fecha de comienzo
-            </label>
-            <input type="date" class="form-control" id="DateStart">
-        </div>
-        <div class="mb-4">
-            <label for="DateEnd" class="form-label">
-                Fecha de finalización
-            </label>
-            <input type="date" class="form-control" id="DateEnd">
-        </div>
+        @using (Html.BeginForm("Create", "Project", FormMethod.Post))
+        {
+            <div class="mb-3">
+                <label for="Name" class="form-label">
+                    Nombre
+                </label>
+                <input type="text" class="form-control" id="Name">
+            </div>
+            <div class="mb-4">
+                <label for="Description" class="form-label">
+                    Descripción
+                </label>
+                <textarea rows="4" class="form-control"></textarea>
+            </div>
+            <div class="mb-4">
+                <label for="DateStart" class="form-label">
+                    Fecha de comienzo
+                </label>
+                <input type="date" class="form-control" id="DateStart">
+            </div>
+            <div class="mb-4">
+                <label for="DateEnd" class="form-label">
+                    Fecha de finalización
+                </label>
+                <input type="date" class="form-control" id="DateEnd">
+            </div>
 
-        <div class="mb-4">
-            <label for="State" class="form-label">
-                Estado
-            </label>
-            <select class="form-select" id="State">
-                <option value="" selected>Seleccione un estado</option>
-                <option value="1">Pendiente</option>
-                <option value="2">En proceso</option>
-                <option value="3">Completada</option>
-            </select>
-        </div>
+            <div class="mb-4">
+                <label for="State" class="form-label">
+                    Estado
+                </label>
+                @*@Html.DropDownListFor(m => m.ID_State, (SelectList)ViewBag.states, "Seleccione...", new { @class = "form-select" })*@
+            </div>
 
-        <div class="mb-4">
-            <label for="Assigned" class="form-label">
-                Asignado a
-            </label>
-            <select class="form-select" id="Estado" name="Estado">
-                <option value="" selected disabled>Seleccione un responsable</option>
-                <option value="1">Mario</option>
-                <option value="2">Gerald</option>
-                <option value="3">Ana</option>
-            </select>
-        </div>
+            <div class="mb-4">
+                <label for="Assigned" class="form-label">
+                    Asignado a
+                </label>
+                <select class="form-select" id="Estado" name="Estado">
+                    <option value="" selected disabled>Seleccione un responsable</option>
+                    <option value="1">Mario</option>
+                    <option value="2">Gerald</option>
+                    <option value="3">Ana</option>
+                </select>
+            </div>
 
-        <button type="button" class="btn btn-primary">
-            Crear proyecto
-        </button>
+            if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <button type="button" class="btn btn-primary">
+                Crear proyecto
+            </button>
+        }
     </div>
 </div>

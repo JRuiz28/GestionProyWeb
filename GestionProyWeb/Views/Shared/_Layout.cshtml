@@ -13,22 +13,29 @@
     <nav class="navbar  bg-primary-subtle navbar-inverse navbar-fixed-top" data-bs-theme="dark">
         <div class="container">
             <div class="navbar-header">
-                @Html.ActionLink("GestiónProy", "Index", "Home", null, new { @class = "navbar-brand" })
+                @Html.ActionLink("GestiónProy", "Index", "Project", null, new { @class = "navbar-brand" })
             </div>
 
             <ul class="nav">
-                <li class="nav-item">
-                    <a class="nav-link text-white" href="#">Inicio</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white" href="#">XXX</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white" href="#">XXX</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white">Cerrar sesión</a>
-                </li>
+                @if (Session["Role"] != null)
+                {
+                    int role = Convert.ToInt32(Session["Role"]);
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Gestión proyecto", "Index", "Project", null, new { @class = "nav-link text-white" })
+                    </li>
+
+                    if (role == 1)
+                    {
+                        <li class="nav-item">
+                            @Html.ActionLink("Gestión usuario", "Index", "User", null, new { @class = "nav-link text-white" })
+                        </li>
+                    }
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Cerrar sesión", "Logout", "Auth", null, new { @class = "nav-link text-white" })
+                    </li>
+                }
             </ul>
 
         </div>

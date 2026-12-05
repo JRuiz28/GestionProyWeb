@@ -1,4 +1,6 @@
-﻿
+﻿@using GestionProyWeb.Models
+@model List<ProjectModel>
+
 @{
     ViewBag.Title = "Todos los proyectos";
 }
@@ -11,60 +13,37 @@
     </p>
 </div>
 
-<div class="d-flex justify-content-end align-items-center mb-3">
-    <button type="button" class="btn btn-success">
-        Nuevo Proyecto
-    </button>
-</div>
+@if (Session["Role"] != null)
+{
+    int role = Convert.ToInt32(Session["Role"]);
+
+    if (role == 1)
+    {
+        <div class="d-flex justify-content-end align-items-center mb-3">
+            <button type="button" class="btn btn-success">
+                Nuevo Proyecto
+            </button>
+        </div>
+    }
+}
 
 <div class="row row-cols-4 g-4 mt-3">
-    <div class="col">
-        <div class="card shadow-sm border-0">
-            <img src="../Img/bg-card.jpg" class="card-img-top" alt="">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+    @foreach (var p in Model)
+    {
+        <div class="col">
+            <div class="card shadow-sm border-0">
+                <img src="../Img/bg-card.jpg" class="card-img-top" alt="">
+                <div class="card-body">
+                    <h5 class="card-title">@p.Name</h5>
+                    <p class="card-text">@p.Description</p>
 
-                <button type="button" class="btn btn-outline-primary">
-                    Ir a detalle
-                </button>
+                    @Html.ActionLink("Ir a detalle", "Details", new { id = @p.ID }, new { @class = "btn btn-outline-primary" })
+                </div>
             </div>
         </div>
-    </div>
-    <div class="col">
-        <div class="card shadow-sm border-0">
-            <img src="../Img/bg-card.jpg" class="card-img-top" alt="...">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                <button type="button" class="btn btn-outline-primary">
-                    Ir a detalle
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card shadow-sm border-0">
-            <img src="../Img/bg-card.jpg" class="card-img-top" alt="...">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
-                <button type="button" class="btn btn-outline-primary">
-                    Ir a detalle
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card shadow-sm border-0">
-            <img src="../Img/bg-card.jpg" class="card-img-top" alt="...">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                <button type="button" class="btn btn-outline-primary">
-                    Ir a detalle
-                </button>
-            </div>
-        </div>
-    </div>
+    }
 </div>
+@if (!Model.Any())
+{
+    <p>No hay proyectos.</p>
+}
