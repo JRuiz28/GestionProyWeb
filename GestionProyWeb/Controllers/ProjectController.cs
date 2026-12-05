@@ -336,7 +336,6 @@ namespace GestionProyWeb.Controllers
                 if (CurrentRole() != 1)
                     return RedirectToAction("Index", "Home");
                 
-
                 using (var client = new HttpClient())
                 {
                     var token = Session["Token"] as string;

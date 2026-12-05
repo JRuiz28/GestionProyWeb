@@ -113,26 +113,85 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="taskInfoModalLabel">
-                    Información de la tarea
+                <h5 class="modal-title" id="ModalTitle">
+                    [ModalTitle]
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
-                <p class="card-text text-muted">
-                    [Descripción]
+                <p class="card-text text-muted" id="ModalDescription">
+                    [ModalDescription]
                 </p>
                 <hr />
-                <p><strong>Estado:</strong> En progreso</p>
-                <p><strong>Fecha de inicio:</strong> 25/11/2026</p>
-                <p><strong>Fecha de finalización:</strong> 25/12/2026</p>
+                <strong>Estado:</strong>
+                <p id="ModalState">[ModalState]</p>
+
+                <strong>Prioridad:</strong>
+                <p id="ModalPriority"> [ModalPriority]</p>
+
+                <strong>Fecha de inicio:</strong>
+                <p id="ModalCreatedIn">[ModalCreatedIn]</p>
+
+                <strong>Fecha de finalización:</strong>
+                <p id="ModalExpiredIn">[ModalExpiredIn]</p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary"
-                        data-bs-dismiss="modal">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     Cerrar
                 </button>
             </div>
         </div>
     </div>
 </div>
+
+
+@section Scripts {
+    <script>
+
+$('#taskInfoModal').on('show.bs.modal', function (event) {
+
+    var button = $(event.relatedTarget);
+    var taskId = button.data('task-id');
+
+    var modal = $(this);
+
+    $.ajax({
+        url: '@Url.Action("Details", "Task")',
+        type: 'GET',
+        data: { id: taskId },
+
+        success: function (task) {
+
+            modal.find('#ModalTitle').text(task.Title);
+
+            modal.find('#ModalDescription').text(
+                task.Description || 'Sin descripción'
+            );
+
+            modal.find('#ModalState').text(task.StateName);
+
+            modal.find('#ModalPriority').text(task.PriorityName);
+
+            modal.find('#ModalCreatedIn').text(
+                task.CreatedIn
+                    ? new Date(parseInt(task.CreatedIn.match(/\d+/)[0])).toLocaleDateString('es-CR')
+                    : 'Sin fecha'
+            );
+
+            modal.find('#ModalExpiredIn').text(
+                task.ExpiredIn
+                    ? new Date(parseInt(task.ExpiredIn.match(/\d+/)[0])).toLocaleDateString('es-CR')
+                    : 'Sin fecha'
+            );
+        },
+
+        error: function (xhr) {
+            console.log(xhr.status, xhr.responseText);
+            modal.find('#ModalTitle').text('Error al cargar la tarea');
+        }
+    });
+
+});
+
+    </script>
+}
