@@ -23,54 +23,36 @@
         @using (Html.BeginForm("Create", "Project", FormMethod.Post))
         {
             <div class="mb-3">
-                <label for="Name" class="form-label">
-                    Nombre
-                </label>
-                <input type="text" class="form-control" id="Name">
-            </div>
-            <div class="mb-4">
-                <label for="Description" class="form-label">
-                    Descripción
-                </label>
-                <textarea rows="4" class="form-control"></textarea>
-            </div>
-            <div class="mb-4">
-                <label for="DateStart" class="form-label">
-                    Fecha de comienzo
-                </label>
-                <input type="date" class="form-control" id="DateStart">
-            </div>
-            <div class="mb-4">
-                <label for="DateEnd" class="form-label">
-                    Fecha de finalización
-                </label>
-                <input type="date" class="form-control" id="DateEnd">
+                <label for="Name" class="form-label">Nombre</label>
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
             </div>
 
             <div class="mb-4">
-                <label for="State" class="form-label">
-                    Estado
-                </label>
+                <label for="Description" class="form-label">Descripción</label>
+                @Html.TextAreaFor(m => m.Description, 4, 20, new { @class = "form-control" })
+            </div>
+
+            <div class="mb-4">
+                <label for="DateStart" class="form-label">Fecha de comienzo</label>
+                @Html.TextBoxFor(m => m.DateStart, "", new { @class = "form-control", type = "date" })
+            </div>
+
+            <div class="mb-4">
+                <label for="DateEnd" class="form-label">Fecha de finalización</label>
+                @Html.TextBoxFor(m => m.DateEnd, "", new { @class = "form-control", type = "date" })
+            </div>
+
+            <div class="mb-4">
+                <label for="ID_State" class="form-label">Estado</label>
                 @Html.DropDownListFor(m => m.ID_State, (SelectList)ViewBag.states, "Seleccione...", new { @class = "form-select" })
             </div>
 
             <div class="mb-4">
-                <label for="Assigned" class="form-label">
-                    Asignado a
-                </label>
+                <label for="ID_Assigned" class="form-label">Asignado a</label>
                 @Html.DropDownListFor(m => m.ID_Assigned, (SelectList)ViewBag.users, "Seleccione...", new { @class = "form-select" })
             </div>
 
-            if (ViewBag.Error != null)
-            {
-                <div class="alert alert-danger">
-                    @ViewBag.Error
-                </div>
-            }
-
-            <button type="button" class="btn btn-primary">
-                Crear proyecto
-            </button>
+            <button type="submit" class="btn btn-primary">Crear proyecto</button>
         }
     </div>
 </div>

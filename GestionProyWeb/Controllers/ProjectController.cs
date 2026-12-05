@@ -3,8 +3,10 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
@@ -106,18 +108,48 @@ namespace GestionProyWeb.Controllers
             return View(new ProjectModel());
         }
 
-        /*
         [HttpPost]
-        public ActionResult Create()
+        public async Task<ActionResult> Create(ProjectModel project)
         {
-            if (!SessionValid())
-                return RedirectToAction("Login", "auth");
+            try
+            {
+                if (!SessionValid())
+                    return RedirectToAction("Login", "auth");
 
-            if (CurrentRole() != 1)
-                return RedirectToAction("Index", "Home");
+                if (CurrentRole() != 1)
+                    return RedirectToAction("Index", "Home");
 
-            return View();
-        } */
+                var payload = new
+                {
+                    Name = project.Name,
+                    Description = project.Description,
+                    DateStart = project.DateStart,
+                    DateEnd = project.DateEnd,
+                    ID_State = project.ID_State,
+                    ID_Assigned = project.ID_Assigned
+                };
+
+                var json = JsonConvert.SerializeObject(payload, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+
+                using (var client = new HttpClient())
+                {
+                    var token = Session["Token"] as string;
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+                    var content = new StringContent(json, Encoding.UTF8, "application/json");
+                    var response = await client.PostAsync("http://localhost:56782/api/projects", content);
+                    var body = await response.Content.ReadAsStringAsync();
+                }
+
+                TempData["Success"] = "Proyecto creado exitosamente.";
+
+                return RedirectToAction("Index", "Project");
+            }
+            catch
+            {
+                return View();
+            }
+        }
 
         [HttpGet]
         public ActionResult Edit()
