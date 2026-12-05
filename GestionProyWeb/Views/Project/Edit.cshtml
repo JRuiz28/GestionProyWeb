@@ -1,10 +1,10 @@
-﻿
+﻿@model GestionProyWeb.Models.ProjectModel
 @{
     ViewBag.Title = "Editar Proyecto";
 }
 
 <div>
-    <a href="@Url.Action("AdminIndex", "Tickets")" class="btn btn-primary" title="Regresar">
+    <a href="@Url.Action("Index", "Project")" class="btn btn-primary" title="Regresar">
         Regresar
     </a>
 </div>
@@ -19,57 +19,41 @@
 
 <div class="justify-content-center w-50 mx-auto card shadow-lg border-0 my-5">
     <div class="card-body p-4">
-        <div class="mb-3">
-            <label for="Name" class="form-label">
-                Nombre
-            </label>
-            <input type="text" class="form-control" id="Name">
-        </div>
-        <div class="mb-4">
-            <label for="Description" class="form-label">
-                Descripción
-            </label>
-            <textarea rows="4" class="form-control"></textarea>
-        </div>
-        <div class="mb-4">
-            <label for="DateStart" class="form-label">
-                Fecha de comienzo
-            </label>
-            <input type="date" class="form-control" id="DateStart">
-        </div>
-        <div class="mb-4">
-            <label for="DateEnd" class="form-label">
-                Fecha de finalización
-            </label>
-            <input type="date" class="form-control" id="DateEnd">
-        </div>
+        @using (Html.BeginForm("Edit", "Project", FormMethod.Post))
+        {
+            @Html.HiddenFor(m => m.ID)
 
-        <div class="mb-4">
-            <label for="State" class="form-label">
-                Estado
-            </label>
-            <select class="form-select" id="State">
-                <option value="" selected>Seleccione un estado</option>
-                <option value="1">Pendiente</option>
-                <option value="2">En proceso</option>
-                <option value="3">Completada</option>
-            </select>
-        </div>
+            <div class="mb-3">
+                <label for="Name" class="form-label">Nombre</label>
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+            </div>
 
-        <div class="mb-4">
-            <label for="Assigned" class="form-label">
-                Asignado a
-            </label>
-            <select class="form-select" id="Estado" name="Estado">
-                <option value="" selected disabled>Seleccione un responsable</option>
-                <option value="1">Mario</option>
-                <option value="2">Gerald</option>
-                <option value="3">Ana</option>
-            </select>
-        </div>
+            <div class="mb-4">
+                <label for="Description" class="form-label">Descripción</label>
+                @Html.TextAreaFor(m => m.Description, 4, 20, new { @class = "form-control" })
+            </div>
 
-        <button type="button" class="btn btn-primary">
-            Guardar
-        </button>
+            <div class="mb-4">
+                <label for="DateStart" class="form-label">Fecha de comienzo</label>
+                @Html.TextBoxFor(m => m.DateStart, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+            </div>
+
+            <div class="mb-4">
+                <label for="DateEnd" class="form-label">Fecha de finalización</label>
+                @Html.TextBoxFor(m => m.DateEnd, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+            </div>
+
+            <div class="mb-4">
+                <label for="ID_State" class="form-label">Estado</label>
+                @Html.DropDownListFor(m => m.ID_State, (SelectList)ViewBag.states, "Seleccione...", new { @class = "form-select" })
+            </div>
+
+            <div class="mb-4">
+                <label for="ID_Assigned" class="form-label">Asignado a</label>
+                @Html.DropDownListFor(m => m.ID_Assigned, (SelectList)ViewBag.users, "Seleccione...", new { @class = "form-select" })
+            </div>
+
+            <button type="submit" class="btn btn-primary">editar proyecto</button>
+        }
     </div>
 </div>

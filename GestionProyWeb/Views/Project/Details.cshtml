@@ -1,10 +1,19 @@
-﻿
+﻿@using GestionProyWeb.Models
+@model ProjectModel
 @{
-    ViewBag.Title = "[Nombre del proyecto]";
+    ViewBag.Title = Model.Name ?? "Detalle del proyecto";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
 }
 
 <div>
-    <a href="@Url.Action("AdminIndex", "Tickets")" class="btn btn-primary" title="Regresar">
+    <a href="@Url.Action("Index", "Project")" class="btn btn-primary" title="Regresar">
         Regresar
     </a>
 </div>
@@ -46,46 +55,6 @@
                     </div>
                 </div>
             </div>
-            <div class="col">
-                <div class="card shadow-sm border-0 h-100">
-                    <img src="../Img/bg-card-task.jpg" class="card-img-top" alt="">
-                    <div class="card-body">
-                        <h5 class="card-title">Card title</h5>
-                        <p class="card-text">
-                            This is a longer card with supporting text below
-                            as a natural lead-in to additional content.
-                        </p>
-
-                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#taskInfoModal">
-                            Info
-                        </button>
-
-                        <button type="button" class="btn btn-outline-warning">
-                            Editar
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card shadow-sm border-0 h-100">
-                    <img src="../Img/bg-card-task.jpg" class="card-img-top" alt="">
-                    <div class="card-body">
-                        <h5 class="card-title">Card title</h5>
-                        <p class="card-text">
-                            This is a longer card with supporting text below
-                            as a natural lead-in to additional content.
-                        </p>
-
-                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#taskInfoModal">
-                            Info
-                        </button>
-
-                        <button type="button" class="btn btn-outline-warning">
-                            Editar
-                        </button>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -93,35 +62,37 @@
         <div class="card shadow-lg border-0">
             <div class="card-body">
                 <h4 class="card-title">Información del proyecto</h4>
-                <p class="card-text text-muted">
-                    [Descripción]
-                </p>
+                <p class="card-text text-muted"> @(Model.Description ?? "Sin estado")</p>
+
                 <hr />
                 <h4>Resumen</h4>
+
                 <p class="mb-2">
-                    <strong>Proyecto creado:</strong> 12/12/2026
+                    <strong>Proyecto creado:</strong> @(Model.CreatedIn.ToString("dd/MM/yyyy") ?? "Sin fecha")
                 </p>
                 <p class="mb-2">
-                    <strong>Fecha de inicio:</strong> 12/12/2026
+                    <strong>Fecha de inicio:</strong> @(Model.DateStart.ToString("dd/MM/yyyy") ?? "Sin fecha")
                 </p>
                 <p class="mb-2">
-                    <strong>Fecha de finalización:</strong> 12/12/2026
+                    <strong>Fecha de finalización:</strong> @(Model.DateEnd.ToString("dd/MM/yyyy") ?? "Sin fecha")
                 </p>
                 <p class="mb-2">
-                    <strong>Estado:</strong> Activo
+                    <strong>Estado:</strong> @(ViewBag.StateName ?? "Sin estado")
                 </p>
                 <p class="mb-2">
-                    <strong>Asignado a:</strong> Josué Ruiz
+                    <strong>Asignado a:</strong> @(ViewBag.AssignedName ?? "Sin asignar")
                 </p>
             </div>
 
             <div class="card-footer bg-white">
-                <button type="button" class="btn btn-outline-warning">
-                    Editar
-                </button>
-                <button type="button" class="btn btn-outline-danger">
-                    Eliminar
-                </button>
+                @Html.ActionLink("Editar", "Edit", new { id = @Model.ID }, new { @class = "btn btn-outline-warning" })
+
+                @using (Html.BeginForm("Delete", "Project", new { id = Model.ID }, FormMethod.Post))
+                {
+                    <button type="submit" class="btn btn-outline-danger" onclick="return confirm('¿Seguro que deseas eliminar este proyecto?');">
+                        Eliminar
+                    </button>
+                }
             </div>
         </div>
     </div>
