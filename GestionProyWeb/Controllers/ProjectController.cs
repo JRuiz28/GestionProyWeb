@@ -13,9 +13,10 @@ namespace GestionProyWeb.Controllers
 {
     public class ProjectController : BaseController
     {
+        [HttpGet]
         public async Task<ActionResult> Index()
         {
-            var projects = new List<ProjectModel>();
+            List<ProjectModel> projects = new List<ProjectModel>();
             try
             {
                 if (!SessionValid())
@@ -23,7 +24,6 @@ namespace GestionProyWeb.Controllers
                 
                 using (var client = new HttpClient())
                 {
-
                     var token = Session["Token"] as string;
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
@@ -34,18 +34,18 @@ namespace GestionProyWeb.Controllers
                     {
                         projects = JsonConvert.DeserializeObject<List<ProjectModel>>(body);
                     }
-                    else if ((int)response.StatusCode == 401)
+                    else if ((int)response.StatusCode != 200)
                     {
                         // Token invalid
                         Session.Clear();
                         return RedirectToAction("Login", "auth");
                     }
                 }
-                
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex.Message);
+                ViewBag.Debug = "ERROR: " + ex.Message;
+
             }
             return View(projects);
         }
@@ -62,10 +62,11 @@ namespace GestionProyWeb.Controllers
         [HttpGet]
         public async Task<ActionResult> Create()
         {
+            var states = new List<StateModel>();
+            var users = new List<UserModel>();
+
             try
             {
-                var states = new List<StateModel>();
-
                 if (!SessionValid())
                     return RedirectToAction("Login", "auth");
 
@@ -79,17 +80,30 @@ namespace GestionProyWeb.Controllers
 
                     if (response.IsSuccessStatusCode)
                     {
-                        states = JsonConvert.DeserializeObject<List<StateModel>>(body);
+                        states = JsonConvert.DeserializeObject<List<StateModel>>(body) ?? states;
+                    }
+
+                    var token = Session["Token"] as string;
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    var respUsers = await client.GetAsync("http://localhost:56782/api/users/all");
+                    var bodyUsers = await respUsers.Content.ReadAsStringAsync();
+
+                    if (respUsers.IsSuccessStatusCode)
+                    {
+                        users = JsonConvert.DeserializeObject<List<UserModel>>(bodyUsers) ?? users;
                     }
                 }
 
                 ViewBag.states = new SelectList(states, "ID", "Name");
+                ViewBag.users = new SelectList(users, "ID", "Name");
+
                 return View(new ProjectModel());
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                ViewBag.Error = ex.Message;
             }
+            return View(new ProjectModel());
         }
 
         /*

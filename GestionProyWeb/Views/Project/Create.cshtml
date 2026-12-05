@@ -1,4 +1,5 @@
-﻿
+﻿@model GestionProyWeb.Models.ProjectModel
+
 @{
     ViewBag.Title = "Crear Proyecto";
 }
@@ -50,19 +51,14 @@
                 <label for="State" class="form-label">
                     Estado
                 </label>
-                @*@Html.DropDownListFor(m => m.ID_State, (SelectList)ViewBag.states, "Seleccione...", new { @class = "form-select" })*@
+                @Html.DropDownListFor(m => m.ID_State, (SelectList)ViewBag.states, "Seleccione...", new { @class = "form-select" })
             </div>
 
             <div class="mb-4">
                 <label for="Assigned" class="form-label">
                     Asignado a
                 </label>
-                <select class="form-select" id="Estado" name="Estado">
-                    <option value="" selected disabled>Seleccione un responsable</option>
-                    <option value="1">Mario</option>
-                    <option value="2">Gerald</option>
-                    <option value="3">Ana</option>
-                </select>
+                @Html.DropDownListFor(m => m.ID_Assigned, (SelectList)ViewBag.users, "Seleccione...", new { @class = "form-select" })
             </div>
 
             if (ViewBag.Error != null)
