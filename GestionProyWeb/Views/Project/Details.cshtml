@@ -32,9 +32,10 @@
         <div class="row row-3 g-4">
             <div class="d-flex justify-content-between align-items-center">
                 <h3>Tareas del proyecto</h3>
-                <button type="button" class="btn btn-success">
-                    Nueva Tarea
-                </button>
+
+                <a href="@Url.Action("Create", "Task", new { id = Model.ID })" class="btn btn-outline-info">
+                    Nuevo tarea
+                </a>
             </div>
             @if (tasks.Count == 0)
             {
@@ -147,7 +148,6 @@
 
 @section Scripts {
     <script>
-
 $('#taskInfoModal').on('show.bs.modal', function (event) {
 
     var button = $(event.relatedTarget);
@@ -192,6 +192,5 @@ $('#taskInfoModal').on('show.bs.modal', function (event) {
     });
 
 });
-
     </script>
 }
