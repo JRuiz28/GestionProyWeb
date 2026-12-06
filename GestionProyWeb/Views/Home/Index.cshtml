@@ -1,4 +1,44 @@
 ﻿@{
-    ViewBag.Title = "Home Page";
+    ViewBag.Title = "Bienvenido";
 }
 
+<div class="text-center">
+    <h1><strong>@ViewBag.Title</strong></h1>
+
+    <p class="text-muted">
+        Indicadores
+    </p>
+</div>
+
+<div class="col-12">
+    <div class="row row-cols-2 g-4">
+        <div class="card text-center gap-3 bg-transparent border-0">
+            <div class="card-body bg-white shadow-sm">
+                <h5 class="card-title">Total de proyectos</h5>
+                <p class="card-text">Proyectos registrados</p>
+                <p class="h1 text-primary">@ViewBag.totalProject</p>
+            </div>
+        </div>
+        <div class="card text-center gap-3 bg-transparent border-0">
+            <div class="card-body bg-white shadow-sm">
+                <h5 class="card-title">Total de tareas</h5>
+                <p class="card-text">Tareas registradas</p>
+                <p class="h1 text-info">@ViewBag.totalTask</p>
+            </div>
+        </div>
+        <div class="card text-center gap-3 bg-transparent border-0">
+            <div class="card-body bg-white shadow-sm">
+                <h5 class="card-title">Tareas completadas</h5>
+                <p class="card-text">Estado completado</p>
+                <p class="h1 text-success">@ViewBag.taskComplete</p>
+            </div>
+        </div>
+        <div class="card text-center gap-3 bg-transparent border-0">
+            <div class="card-body bg-white shadow-sm">
+                <h5 class="card-title">Tareas pendientes</h5>
+                <p class="card-text">Por completar</p>
+                <p class="h1 text-warning">@ViewBag.taskPending</p>
+            </div>
+        </div>
+    </div>
+</div>
