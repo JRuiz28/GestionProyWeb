@@ -54,7 +54,7 @@ namespace GestionProyWeb.Controllers
                 Session["Role"] = auth.User.ID_Role;
                 Session["Expire"] = getExpire(auth.Token);
 
-                return RedirectToAction("Index", "Project");
+                return RedirectToAction("Index", "Home");
             }
             catch
             {

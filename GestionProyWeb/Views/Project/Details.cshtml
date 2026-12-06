@@ -3,6 +3,7 @@
 @{
     ViewBag.Title = Model.Name ?? "Detalle del proyecto";
     var tasks = ViewBag.Tasks as List<TaskModel> ?? new List<TaskModel>();
+    int role = Convert.ToInt32(Session["Role"]);
 }
 
 @if (TempData["Success"] != null)
@@ -33,9 +34,12 @@
             <div class="d-flex justify-content-between align-items-center">
                 <h3>Tareas del proyecto</h3>
 
-                <a href="@Url.Action("Create", "Task", new { id = Model.ID })" class="btn btn-outline-info">
-                    Nuevo tarea
-                </a>
+                @if (role == 1)
+                {
+                    <a href="@Url.Action("Create", "Task", new { id = Model.ID })" class="btn btn-outline-info">
+                        Nuevo tarea
+                    </a>
+                }
             </div>
             @if (tasks.Count == 0)
             {
@@ -90,21 +94,29 @@
                 <p class="mb-2">
                     <strong>Estado:</strong> @(ViewBag.StateName ?? "Sin estado")
                 </p>
-                <p class="mb-2">
-                    <strong>Asignado a:</strong> @(ViewBag.AssignedName ?? "Sin asignar")
-                </p>
-            </div>
 
-            <div class="card-footer bg-white">
-                @Html.ActionLink("Editar", "Edit", new { id = @Model.ID }, new { @class = "btn btn-outline-warning" })
 
-                @using (Html.BeginForm("Delete", "Project", new { id = Model.ID }, FormMethod.Post))
+                @if (role == 1)
                 {
-                    <button type="submit" class="btn btn-outline-danger" onclick="return confirm('¿Seguro que deseas eliminar este proyecto?');">
-                        Eliminar
-                    </button>
+                    <p class="mb-2">
+                        <strong>Asignado a:</strong> @(ViewBag.AssignedName ?? "Sin asignar")
+                    </p>
                 }
             </div>
+
+            @if (role == 1)
+            {
+                <div class="card-footer bg-white">
+                    @Html.ActionLink("Editar", "Edit", new { id = @Model.ID }, new { @class = "btn btn-outline-warning" })
+
+                    @using (Html.BeginForm("Delete", "Project", new { id = Model.ID }, FormMethod.Post))
+                    {
+                        <button type="submit" class="btn btn-outline-danger" onclick="return confirm('¿Seguro que deseas eliminar este proyecto?');">
+                            Eliminar
+                        </button>
+                    }
+                </div>
+            }
         </div>
     </div>
 </div>
